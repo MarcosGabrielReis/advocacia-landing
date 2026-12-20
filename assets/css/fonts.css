@@ -1,0 +1,38 @@
+/* ==========================================================
+   fonts.css
+   Fontes hospedadas no próprio projeto (pasta assets/fonts).
+   Todas têm licença livre (SIL Open Font License).
+
+     instrument-serif-400.woff2          Títulos
+     instrument-serif-400-italico.woff2  Palavras em destaque (<em>)
+     instrument-sans-variavel.woff2      Texto, menu e botões (pesos 400 a 700)
+
+   Se um arquivo faltar, o site usa as fontes do sistema
+   (veja --fonte-titulo e --fonte-base em variables.css).
+   ========================================================== */
+
+/* ---------- Instrument Serif (títulos) ---------- */
+@font-face {
+  font-display: swap;
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../fonts/instrument-serif-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  src: url("../fonts/instrument-serif-400-italico.woff2") format("woff2");
+}
+
+/* ---------- Instrument Sans (texto). Um arquivo só cobre todos os pesos. ---------- */
+@font-face {
+  font-display: swap;
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  src: url("../fonts/instrument-sans-variavel.woff2") format("woff2");
+}

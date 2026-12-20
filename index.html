@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<!--
+  data-tema define o visual: "claro" (padrão, papel e tinta) ou "escuro" (azul-noite).
+  As cores de cada tema ficam em assets/css/variables.css.
+
+  ATENÇÃO: nome, OAB, endereço, telefones e trajetória são FICTÍCIOS.
+  Troque tudo antes de mostrar a um cliente (checklist em docs/GUIA-DO-TEMPLATE.md).
+-->
+<html lang="pt-BR" data-tema="claro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Helena Varela Advocacia | Família, Consumidor e Contratos em São Paulo</title>
+  <meta name="description" content="Escritório de advocacia em São Paulo com atendimento direto com a advogada. Família e sucessões, consumidor, contratos, imobiliário, trabalhista e previdenciário. Presencial e online.">
+  <meta name="theme-color" content="#F4F1EA">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+
+  <link rel="preload" href="assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+
+  <!-- Marca a página como "com JavaScript" antes de desenhar. Veja docs/ARQUITETURA.md -->
+  <script src="assets/js/js-ativo.js"></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Catálogo de ícones: definido uma vez e reutilizado com <use>. Não apague. -->
+  <svg class="sprite" width="0" height="0" aria-hidden="true">
+    <symbol id="icone-whatsapp" viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </symbol>
+    <symbol id="icone-instagram" viewBox="0 0 24 24">
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+    </symbol>
+    <symbol id="icone-linkedin" viewBox="0 0 24 24">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/>
+      <rect width="4" height="12" x="2" y="9"/>
+      <circle cx="4" cy="4" r="2"/>
+    </symbol>
+    <symbol id="icone-email" viewBox="0 0 24 24">
+      <rect width="20" height="16" x="2" y="4" rx="1"/>
+      <path d="m22 6-10 7L2 6"/>
+    </symbol>
+    <symbol id="icone-local" viewBox="0 0 24 24">
+      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+      <circle cx="12" cy="10" r="3"/>
+    </symbol>
+    <symbol id="icone-relogio" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/>
+      <polyline points="12 6 12 12 16 14"/>
+    </symbol>
+    <symbol id="icone-seta-esquerda" viewBox="0 0 24 24">
+      <line x1="20" y1="12" x2="4" y2="12"/>
+      <polyline points="10 6 4 12 10 18"/>
+    </symbol>
+    <symbol id="icone-seta-direita" viewBox="0 0 24 24">
+      <line x1="4" y1="12" x2="20" y2="12"/>
+      <polyline points="14 6 20 12 14 18"/>
+    </symbol>
+    <symbol id="icone-seta-diagonal" viewBox="0 0 24 24">
+      <line x1="7" y1="17" x2="17" y2="7"/>
+      <polyline points="8 7 17 7 17 16"/>
+    </symbol>
+    <symbol id="icone-play" viewBox="0 0 24 24">
+      <path d="M8 5.5v13l10.5-6.5z"/>
+    </symbol>
+    <symbol id="icone-mais" viewBox="0 0 24 24">
+      <line x1="12" y1="4" x2="12" y2="20"/>
+      <line x1="4" y1="12" x2="20" y2="12"/>
+    </symbol>
+  </svg>
+
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===================== TOPO ===================== -->
+  <header class="topo" data-topo>
+    <div class="container topo__conteudo">
+      <a class="topo__logo" href="#inicio" aria-label="Helena Varela Advocacia, ir para o início">
+        <span class="topo__nome">Helena Varela</span>
+        <span class="topo__sub">Advocacia</span>
+      </a>
+
+      <nav class="menu" id="menu" aria-label="Menu principal" data-menu>
+        <ul class="menu__lista">
+          <li><a class="menu__link" href="#atuacao"><span class="menu__numero" aria-hidden="true">01</span>Atuação</a></li>
+          <li><a class="menu__link" href="#como-funciona"><span class="menu__numero" aria-hidden="true">02</span>Como funciona</a></li>
+          <li><a class="menu__link" href="#sobre"><span class="menu__numero" aria-hidden="true">03</span>Sobre</a></li>
+          <li><a class="menu__link" href="#escritorio"><span class="menu__numero" aria-hidden="true">04</span>Escritório</a></li>
+          <li><a class="menu__link" href="#perguntas"><span class="menu__numero" aria-hidden="true">05</span>Dúvidas</a></li>
+        </ul>
+        <a class="botao botao--cheio menu__acao" href="#contato">Agendar conversa</a>
+      </nav>
+
+      <button class="topo__botao-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu" data-botao-menu>
+        <span class="topo__traco" aria-hidden="true"></span>
+        <span class="topo__traco" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ===================== PRIMEIRA TELA ===================== -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <div class="container hero__grade">
+        <div class="hero__texto">
+          <p class="rotulo hero__rotulo entrar">Advocacia cível, de família e do consumidor &middot; São Paulo</p>
+          <h1 class="hero__titulo entrar" id="hero-titulo">
+            Seus direitos, <em>explicados</em> antes de qualquer decisão.
+          </h1>
+          <p class="hero__descricao entrar">
+            Atendimento direto com a advogada, do primeiro contato ao fim do processo.
+            Você entende cada etapa, cada prazo e cada documento que assina.
+          </p>
+          <div class="hero__acoes entrar">
+            <a class="botao botao--cheio" href="#contato">Agendar uma conversa</a>
+            <a class="link-seta" href="#como-funciona">
+              Como funciona o atendimento
+              <svg class="icone" aria-hidden="true"><use href="#icone-seta-direita"></use></svg>
+            </a>
+          </div>
+        </div>
+
+        <figure class="hero__figura">
+          <div class="hero__moldura mascara">
+            <img class="hero__imagem" src="assets/img/hero.webp" alt="Advogada Helena Varela, de terno escuro e braços cruzados, em fundo cinza" width="1800" height="1013" fetchpriority="high" data-parallax>
+          </div>
+          <figcaption class="hero__legenda">Dra. Helena Varela &mdash; OAB/SP 000.000</figcaption>
+        </figure>
+      </div>
+
+      <div class="container">
+        <dl class="fatos">
+          <div class="fatos__item revelar">
+            <dt class="fatos__rotulo">Inscrição</dt>
+            <dd class="fatos__valor">OAB/SP 000.000</dd>
+          </div>
+          <div class="fatos__item revelar">
+            <dt class="fatos__rotulo">Advogando desde</dt>
+            <dd class="fatos__valor">2012</dd>
+          </div>
+          <div class="fatos__item revelar">
+            <dt class="fatos__rotulo">Atendimento</dt>
+            <dd class="fatos__valor">Presencial em São Paulo e online em todo o Brasil</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===================== ÁREAS DE ATUAÇÃO ===================== -->
+    <section class="secao atuacao" id="atuacao" aria-labelledby="atuacao-titulo">
+      <div class="container">
+        <header class="cabecalho">
+          <p class="rotulo cabecalho__rotulo revelar"><span class="rotulo__numero">01</span> Áreas de atuação</p>
+          <h2 class="cabecalho__titulo revelar" id="atuacao-titulo">Seis áreas, <em>uma forma</em> de trabalhar.</h2>
+          <p class="cabecalho__texto revelar">
+            Abra cada área para ver em que situações vale a pena procurar orientação
+            e quais documentos ajudam na primeira conversa.
+          </p>
+        </header>
+
+        <!-- Cada área é um <details>. Para adicionar uma área, copie um bloco inteiro e troque textos e imagem. -->
+        <div class="areas" data-areas>
+          <details class="area revelar">
+            <summary class="area__resumo">
+              <span class="area__numero">01</span>
+              <span class="area__titulo">Família e sucessões</span>
+              <span class="area__chamada">Divórcio, guarda, pensão, inventário e testamento</span>
+              <svg class="area__icone" aria-hidden="true"><use href="#icone-mais"></use></svg>
+            </summary>
+            <div class="area__corpo">
+              <img class="area__imagem" src="assets/img/area-1.webp" alt="" width="900" height="506" loading="lazy">
+              <div class="area__colunas">
+                <div>
+                  <h3 class="area__subtitulo">Quando procurar</h3>
+                  <p>Ao pensar em separação, ao perder um familiar que deixou bens, quando um acordo de pensão deixa de ser cumprido ou quando é preciso organizar a sucessão em vida.</p>
+                </div>
+                <div>
+                  <h3 class="area__subtitulo">Leve à primeira conversa</h3>
+                  <p>Certidão de casamento ou nascimento, documentos dos bens envolvidos e, se houver, decisões ou acordos anteriores.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="area revelar">
+            <summary class="area__resumo">
+              <span class="area__numero">02</span>
+              <span class="area__titulo">Direito do consumidor</span>
+              <span class="area__chamada">Cobranças indevidas, bancos, planos de saúde e voos</span>
+              <svg class="area__icone" aria-hidden="true"><use href="#icone-mais"></use></svg>
+            </summary>
+            <div class="area__corpo">
+              <img class="area__imagem" src="assets/img/area-2.webp" alt="" width="900" height="600" loading="lazy">
+              <div class="area__colunas">
+                <div>
+                  <h3 class="area__subtitulo">Quando procurar</h3>
+                  <p>Quando o nome foi negativado sem motivo, um plano de saúde negou cobertura, um voo foi cancelado ou um produto nunca chegou e a empresa não resolve.</p>
+                </div>
+                <div>
+                  <h3 class="area__subtitulo">Leve à primeira conversa</h3>
+                  <p>Contrato, faturas, protocolos de atendimento, prints de conversas e e-mails trocados com a empresa.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="area revelar">
+            <summary class="area__resumo">
+              <span class="area__numero">03</span>
+              <span class="area__titulo">Contratos</span>
+              <span class="area__chamada">Elaboração, revisão e negociação</span>
+              <svg class="area__icone" aria-hidden="true"><use href="#icone-mais"></use></svg>
+            </summary>
+            <div class="area__corpo">
+              <img class="area__imagem" src="assets/img/area-3.webp" alt="" width="900" height="600" loading="lazy">
+              <div class="area__colunas">
+                <div>
+                  <h3 class="area__subtitulo">Quando procurar</h3>
+                  <p>Antes de assinar. Prestação de serviços, locação, compra e venda, sociedade entre amigos: um contrato bem escrito evita a maior parte dos conflitos.</p>
+                </div>
+                <div>
+                  <h3 class="area__subtitulo">Leve à primeira conversa</h3>
+                  <p>A minuta recebida (se houver), o que foi combinado verbalmente e os dados das partes.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="area revelar">
+            <summary class="area__resumo">
+              <span class="area__numero">04</span>
+              <span class="area__titulo">Imobiliário</span>
+              <span class="area__chamada">Compra segura, regularização, distrato e usucapião</span>
+              <svg class="area__icone" aria-hidden="true"><use href="#icone-mais"></use></svg>
+            </summary>
+            <div class="area__corpo">
+              <img class="area__imagem" src="assets/img/area-4.webp" alt="" width="900" height="600" loading="lazy">
+              <div class="area__colunas">
+                <div>
+                  <h3 class="area__subtitulo">Quando procurar</h3>
+                  <p>Antes de dar o sinal na compra de um imóvel, quando a construtora atrasou a entrega ou quando o imóvel nunca foi passado para o seu nome.</p>
+                </div>
+                <div>
+                  <h3 class="area__subtitulo">Leve à primeira conversa</h3>
+                  <p>Matrícula do imóvel, contrato de compra e venda, recibos e comprovantes de pagamento.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="area revelar">
+            <summary class="area__resumo">
+              <span class="area__numero">05</span>
+              <span class="area__titulo">Trabalhista</span>
+              <span class="area__chamada">Para empregados e pequenas empresas</span>
+              <svg class="area__icone" aria-hidden="true"><use href="#icone-mais"></use></svg>
+            </summary>
+            <div class="area__corpo">
+              <img class="area__imagem" src="assets/img/area-5.webp" alt="" width="900" height="506" loading="lazy">
+              <div class="area__colunas">
+                <div>
+                  <h3 class="area__subtitulo">Quando procurar</h3>
+                  <p>Rescisão com valores que não batem, horas extras não pagas, ou, do lado da empresa, para revisar contratos e procedimentos antes que virem processo.</p>
+                </div>
+                <div>
+                  <h3 class="area__subtitulo">Leve à primeira conversa</h3>
+                  <p>Carteira de trabalho, holerites, termo de rescisão e mensagens relevantes.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="area revelar">
+            <summary class="area__resumo">
+              <span class="area__numero">06</span>
+              <span class="area__titulo">Previdenciário</span>
+              <span class="area__chamada">Aposentadoria, revisão, auxílio e BPC</span>
+              <svg class="area__icone" aria-hidden="true"><use href="#icone-mais"></use></svg>
+            </summary>
+            <div class="area__corpo">
+              <img class="area__imagem" src="assets/img/area-6.webp" alt="" width="900" height="506" loading="lazy">
+              <div class="area__colunas">
+                <div>
+                  <h3 class="area__subtitulo">Quando procurar</h3>
+                  <p>Para planejar a aposentadoria, quando um benefício foi negado pelo INSS ou quando o valor recebido parece menor do que deveria.</p>
+                </div>
+                <div>
+                  <h3 class="area__subtitulo">Leve à primeira conversa</h3>
+                  <p>Extrato do CNIS (pelo Meu INSS), carta de indeferimento e documentos médicos, se for o caso.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== COMO FUNCIONA ===================== -->
+    <section class="secao processo" id="como-funciona" aria-labelledby="processo-titulo">
+      <div class="container processo__grade">
+        <header class="cabecalho processo__cabecalho">
+          <p class="rotulo cabecalho__rotulo revelar"><span class="rotulo__numero">02</span> Como funciona</p>
+          <h2 class="cabecalho__titulo revelar" id="processo-titulo">Do primeiro contato <em>ao fim do caso</em>, sem surpresas.</h2>
+          <p class="cabecalho__texto revelar">
+            Quem procura um advogado normalmente está preocupado. Por isso cada etapa
+            tem um começo, um fim e alguém que responde por ela.
+          </p>
+        </header>
+
+        <ol class="etapas" data-etapas>
+          <li class="etapa revelar">
+            <span class="etapa__numero">01</span>
+            <div>
+              <h3 class="etapa__titulo">Primeiro contato</h3>
+              <p class="etapa__texto">Você conta, por WhatsApp ou pelo formulário, o que está acontecendo. Em até um dia útil a gente responde para marcar a reunião.</p>
+            </div>
+          </li>
+          <li class="etapa revelar">
+            <span class="etapa__numero">02</span>
+            <div>
+              <h3 class="etapa__titulo">Reunião de análise</h3>
+              <p class="etapa__texto">Presencial ou por vídeo. A advogada ouve o caso inteiro, lê os documentos e explica, em linguagem simples, quais são os caminhos possíveis e os riscos de cada um.</p>
+            </div>
+          </li>
+          <li class="etapa revelar">
+            <span class="etapa__numero">03</span>
+            <div>
+              <h3 class="etapa__titulo">Proposta por escrito</h3>
+              <p class="etapa__texto">Se fizer sentido seguir, você recebe um contrato de honorários claro, com o que está incluído e o que não está. Nada começa sem a sua assinatura.</p>
+            </div>
+          </li>
+          <li class="etapa revelar">
+            <span class="etapa__numero">04</span>
+            <div>
+              <h3 class="etapa__titulo">Acompanhamento</h3>
+              <p class="etapa__texto">A cada movimentação relevante você recebe um resumo do que aconteceu e do que vem a seguir. Dúvidas vão direto para a advogada, sem central de atendimento.</p>
+            </div>
+          </li>
+        </ol>
+
+        <aside class="lista-docs revelar" aria-labelledby="docs-titulo">
+          <h3 class="lista-docs__titulo" id="docs-titulo">Para a primeira reunião, tenha em mãos</h3>
+          <ul class="lista-docs__itens">
+            <li>Documento com foto e CPF</li>
+            <li>Comprovante de endereço</li>
+            <li>Contratos, notificações ou decisões ligadas ao caso</li>
+            <li>Uma linha do tempo simples: o que aconteceu e quando</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== VÍDEO ===================== -->
+    <!--
+      O vídeo pode ser um arquivo do próprio site (data-video-arquivo) ou do YouTube (data-video-youtube="ID").
+      Com YouTube, nada é carregado de fora até a pessoa clicar em "Assistir". Veja docs/GUIA-DO-TEMPLATE.md.
+    -->
+    <section class="secao secao--escura video" id="video" aria-labelledby="video-titulo">
+      <div class="container">
+        <header class="cabecalho cabecalho--lado">
+          <p class="rotulo cabecalho__rotulo revelar">Em vídeo</p>
+          <h2 class="cabecalho__titulo revelar" id="video-titulo">Antes de marcar, <em>veja como</em> é o primeiro atendimento.</h2>
+        </header>
+
+        <div class="video__quadro revelar" data-video data-video-arquivo="assets/video/apresentacao.mp4">
+          <img class="video__capa" src="assets/img/video-capa.webp" alt="" width="1600" height="900" loading="lazy">
+          <button class="video__botao" type="button" data-video-play>
+            <span class="video__circulo" aria-hidden="true">
+              <svg class="icone"><use href="#icone-play"></use></svg>
+            </span>
+            <span class="video__texto">Assistir <span class="video__duracao">0:17</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SOBRE ===================== -->
+    <section class="secao sobre" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="container sobre__grade">
+        <figure class="sobre__figura revelar">
+          <div class="mascara">
+            <img class="sobre__imagem" src="assets/img/sobre.webp" alt="Mãos assinando um documento com caneta sobre uma mesa" width="1000" height="1493" loading="lazy" data-parallax>
+          </div>
+        </figure>
+
+        <div class="sobre__texto">
+          <p class="rotulo cabecalho__rotulo revelar"><span class="rotulo__numero">03</span> Sobre</p>
+          <h2 class="cabecalho__titulo revelar" id="sobre-titulo">Helena Varela</h2>
+          <p class="sobre__destaque revelar">
+            Advogada há mais de dez anos, atende pessoas e pequenas empresas que
+            preferem entender o próprio caso a apenas assinar uma procuração.
+          </p>
+          <p class="revelar">
+            Começou a carreira no contencioso cível de um escritório de médio porte e,
+            em 2018, abriu a própria banca para trabalhar com menos casos e mais proximidade.
+            Hoje divide o tempo entre o atendimento, a mediação de conflitos familiares e
+            aulas de prática jurídica.
+          </p>
+
+          <ol class="trajetoria" aria-label="Trajetória">
+            <li class="trajetoria__item revelar"><span class="trajetoria__ano">2011</span><span>Graduação em Direito, Universidade Modelo</span></li>
+            <li class="trajetoria__item revelar"><span class="trajetoria__ano">2012</span><span>Inscrição na OAB/SP</span></li>
+            <li class="trajetoria__item revelar"><span class="trajetoria__ano">2015</span><span>Especialização em Direito de Família e Sucessões</span></li>
+            <li class="trajetoria__item revelar"><span class="trajetoria__ano">2018</span><span>Fundação do escritório próprio</span></li>
+            <li class="trajetoria__item revelar"><span class="trajetoria__ano">2023</span><span>Formação em mediação de conflitos</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PRINCÍPIO (CITAÇÃO) ===================== -->
+    <section class="citacao" aria-label="Princípio de trabalho">
+      <div class="container">
+        <blockquote class="citacao__bloco revelar">
+          <p class="citacao__texto">&ldquo;Prefiro um cliente que <em>entende</em> o próprio caso a um cliente que só confia em mim.&rdquo;</p>
+          <footer class="citacao__autoria">Helena Varela</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ===================== ESCRITÓRIO (CARROSSEL) ===================== -->
+    <section class="secao escritorio" id="escritorio" aria-labelledby="escritorio-titulo">
+      <div class="container escritorio__topo">
+        <header class="cabecalho">
+          <p class="rotulo cabecalho__rotulo revelar"><span class="rotulo__numero">04</span> O escritório</p>
+          <h2 class="cabecalho__titulo revelar" id="escritorio-titulo">Um lugar <em>silencioso</em> para conversas difíceis.</h2>
+        </header>
+        <div class="carrossel__controles revelar">
+          <p class="carrossel__contador" aria-live="polite"><span data-carrossel-atual>01</span> / <span data-carrossel-total>06</span></p>
+          <button class="carrossel__botao" type="button" aria-label="Foto anterior" data-carrossel-anterior>
+            <svg class="icone" aria-hidden="true"><use href="#icone-seta-esquerda"></use></svg>
+          </button>
+          <button class="carrossel__botao" type="button" aria-label="Próxima foto" data-carrossel-proximo>
+            <svg class="icone" aria-hidden="true"><use href="#icone-seta-direita"></use></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Para adicionar foto: copie um <figure class="carrossel__item"> e troque imagem e legenda. -->
+      <div class="carrossel" data-carrossel tabindex="0" aria-label="Fotos do escritório">
+        <figure class="carrossel__item">
+          <img src="assets/img/escritorio-1.webp" alt="Biblioteca com estantes escuras e bustos de mármore" width="1400" height="933" loading="lazy" draggable="false">
+          <figcaption class="carrossel__legenda">Biblioteca</figcaption>
+        </figure>
+        <figure class="carrossel__item carrossel__item--estreito">
+          <img src="assets/img/escritorio-6.webp" alt="Escada de madeira apoiada em estantes altas de livros antigos" width="1000" height="1500" loading="lazy" draggable="false">
+          <figcaption class="carrossel__legenda">Acervo</figcaption>
+        </figure>
+        <figure class="carrossel__item">
+          <img src="assets/img/escritorio-2.webp" alt="Livros encadernados em couro atrás de uma porta de vidro" width="1400" height="933" loading="lazy" draggable="false">
+          <figcaption class="carrossel__legenda">Sala de leitura</figcaption>
+        </figure>
+        <figure class="carrossel__item">
+          <img src="assets/img/escritorio-4.webp" alt="Corredor com salas de reunião envidraçadas" width="1400" height="935" loading="lazy" draggable="false">
+          <figcaption class="carrossel__legenda">Salas de reunião</figcaption>
+        </figure>
+        <figure class="carrossel__item">
+          <img src="assets/img/escritorio-3.webp" alt="Estantes altas de madeira com livros e bustos" width="1200" height="797" loading="lazy" draggable="false">
+          <figcaption class="carrossel__legenda">Consulta</figcaption>
+        </figure>
+        <figure class="carrossel__item">
+          <img src="assets/img/escritorio-5.webp" alt="Estante com coleções de livros jurídicos e uma planta em primeiro plano" width="1400" height="933" loading="lazy" draggable="false">
+          <figcaption class="carrossel__legenda">Recepção</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== PERGUNTAS FREQUENTES ===================== -->
+    <section class="secao perguntas" id="perguntas" aria-labelledby="perguntas-titulo">
+      <div class="container perguntas__grade">
+        <header class="cabecalho perguntas__cabecalho">
+          <p class="rotulo cabecalho__rotulo revelar"><span class="rotulo__numero">05</span> Dúvidas frequentes</p>
+          <h2 class="cabecalho__titulo revelar" id="perguntas-titulo">O que quase <em>todo mundo</em> pergunta.</h2>
+        </header>
+
+        <div class="faq">
+          <details class="faq__item revelar">
+            <summary class="faq__pergunta"><span class="faq__numero">01</span>O primeiro contato já é uma consulta?<svg class="faq__icone" aria-hidden="true"><use href="#icone-mais"></use></svg></summary>
+            <div class="faq__resposta"><p>Não. O primeiro contato serve para entender, em linhas gerais, do que se trata e marcar a reunião de análise. A análise do caso, com leitura de documentos e orientação, acontece na reunião.</p></div>
+          </details>
+          <details class="faq__item revelar">
+            <summary class="faq__pergunta"><span class="faq__numero">02</span>Preciso ir ao escritório?<svg class="faq__icone" aria-hidden="true"><use href="#icone-mais"></use></svg></summary>
+            <div class="faq__resposta"><p>Não necessariamente. As reuniões podem ser por vídeo, os documentos podem ser enviados em PDF e a procuração e o contrato podem ser assinados digitalmente.</p></div>
+          </details>
+          <details class="faq__item revelar">
+            <summary class="faq__pergunta"><span class="faq__numero">03</span>Quanto tempo leva um processo?<svg class="faq__icone" aria-hidden="true"><use href="#icone-mais"></use></svg></summary>
+            <div class="faq__resposta"><p>Depende do tipo de ação, da comarca e de haver ou não acordo. Ninguém consegue garantir um prazo, mas você recebe na reunião uma estimativa honesta de cada fase e é avisado quando algo muda.</p></div>
+          </details>
+          <details class="faq__item revelar">
+            <summary class="faq__pergunta"><span class="faq__numero">04</span>Como são definidos os honorários?<svg class="faq__icone" aria-hidden="true"><use href="#icone-mais"></use></svg></summary>
+            <div class="faq__resposta"><p>Pela complexidade do caso e pela tabela de honorários da OAB/SP. Os valores e a forma de pagamento são apresentados na reunião, em contrato escrito, antes de qualquer trabalho começar.</p></div>
+          </details>
+          <details class="faq__item revelar">
+            <summary class="faq__pergunta"><span class="faq__numero">05</span>Vou conseguir acompanhar o andamento?<svg class="faq__icone" aria-hidden="true"><use href="#icone-mais"></use></svg></summary>
+            <div class="faq__resposta"><p>Sim. A cada movimentação relevante você recebe um resumo por escrito, e pode falar diretamente com a advogada pelo canal combinado no início.</p></div>
+          </details>
+          <details class="faq__item revelar">
+            <summary class="faq__pergunta"><span class="faq__numero">06</span>Atende fora de São Paulo?<svg class="faq__icone" aria-hidden="true"><use href="#icone-mais"></use></svg></summary>
+            <div class="faq__resposta"><p>Sim. Como os processos são eletrônicos, é possível atuar em outros estados. Quando uma audiência presencial é necessária, isso é combinado com antecedência.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTATO ===================== -->
+    <section class="secao secao--escura contato" id="contato" aria-labelledby="contato-titulo">
+      <div class="container contato__grade">
+        <div class="contato__texto">
+          <p class="rotulo cabecalho__rotulo revelar"><span class="rotulo__numero">06</span> Contato</p>
+          <h2 class="contato__titulo revelar" id="contato-titulo">Conte o que está <em>acontecendo</em>.</h2>
+          <p class="revelar">Escreva com calma. A resposta chega em até um dia útil, sempre da própria advogada.</p>
+
+          <ul class="contato__lista">
+            <li class="revelar">
+              <svg class="icone" aria-hidden="true"><use href="#icone-whatsapp"></use></svg>
+              <a class="link-sublinhado" href="https://wa.me/5547992071550" target="_blank" rel="noopener noreferrer">(47) 99207-1550</a>
+            </li>
+            <li class="revelar">
+              <svg class="icone" aria-hidden="true"><use href="#icone-email"></use></svg>
+              <a class="link-sublinhado" href="mailto:contato@exemplo.com.br">contato@exemplo.com.br</a>
+            </li>
+            <li class="revelar">
+              <svg class="icone" aria-hidden="true"><use href="#icone-local"></use></svg>
+              <a class="link-sublinhado" href="https://maps.google.com/?q=Avenida+Paulista,+1000,+São+Paulo" target="_blank" rel="noopener noreferrer">Av. Paulista, 1000, conj. 00 &middot; São Paulo, SP</a>
+            </li>
+            <li class="revelar">
+              <svg class="icone" aria-hidden="true"><use href="#icone-relogio"></use></svg>
+              <span>Segunda a sexta, das 9h às 18h</span>
+            </li>
+          </ul>
+        </div>
+
+        <!--
+          O formulário não envia nada para servidor: ele monta uma mensagem e abre o WhatsApp.
+          O número fica em data-whatsapp. Nenhum dado é guardado no site.
+        -->
+        <form class="formulario revelar" data-formulario data-whatsapp="5547992071550" novalidate>
+          <div class="formulario__campo">
+            <label class="formulario__rotulo" for="campo-nome">Seu nome</label>
+            <input class="formulario__entrada" id="campo-nome" name="nome" type="text" autocomplete="name" required>
+          </div>
+          <div class="formulario__campo">
+            <label class="formulario__rotulo" for="campo-assunto">Assunto</label>
+            <select class="formulario__entrada" id="campo-assunto" name="assunto" required>
+              <option value="">Escolha uma área</option>
+              <option>Família e sucessões</option>
+              <option>Direito do consumidor</option>
+              <option>Contratos</option>
+              <option>Imobiliário</option>
+              <option>Trabalhista</option>
+              <option>Previdenciário</option>
+              <option>Não sei dizer</option>
+            </select>
+          </div>
+          <div class="formulario__campo">
+            <label class="formulario__rotulo" for="campo-mensagem">Em poucas linhas, o que aconteceu?</label>
+            <textarea class="formulario__entrada formulario__entrada--texto" id="campo-mensagem" name="mensagem" rows="4" required></textarea>
+          </div>
+          <p class="formulario__erro" data-formulario-erro role="alert"></p>
+          <button class="botao botao--claro formulario__enviar" type="submit">
+            <svg class="icone" aria-hidden="true"><use href="#icone-whatsapp"></use></svg>
+            Continuar no WhatsApp
+          </button>
+          <p class="formulario__aviso">Nada é enviado nem guardado por este site: a mensagem só é montada e aberta no seu WhatsApp.</p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape__colunas">
+        <div>
+          <p class="rodape__rotulo">Escritório</p>
+          <p>Av. Paulista, 1000, conj. 00<br>Bela Vista, São Paulo, SP</p>
+        </div>
+        <div>
+          <p class="rodape__rotulo">Navegação</p>
+          <ul class="rodape__links">
+            <li><a class="link-sublinhado" href="#atuacao">Áreas de atuação</a></li>
+            <li><a class="link-sublinhado" href="#como-funciona">Como funciona</a></li>
+            <li><a class="link-sublinhado" href="#perguntas">Dúvidas</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="rodape__rotulo">Redes</p>
+          <ul class="rodape__links">
+            <li><a class="link-sublinhado" href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a class="link-sublinhado" href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="rodape__marca" aria-hidden="true">Helena Varela</p>
+
+      <div class="rodape__base">
+        <p>Helena Varela Advocacia &middot; OAB/SP 000.000 &middot; &copy; <span data-ano>2026</span></p>
+        <p>Conteúdo informativo, em conformidade com o Provimento 205/2021 do Conselho Federal da OAB.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante do WhatsApp: aparece depois da primeira tela -->
+  <a class="flutuante" href="https://wa.me/5547992071550" target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp" data-flutuante>
+    <svg class="icone" aria-hidden="true"><use href="#icone-whatsapp"></use></svg>
+  </a>
+
+
+</body>
+</html>

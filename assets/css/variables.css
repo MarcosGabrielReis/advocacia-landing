@@ -1,0 +1,110 @@
+/* ==========================================================
+   variables.css
+   Tudo que muda de um cliente para outro no visual: cores,
+   fontes, tamanhos e espaçamentos. Os componentes só usam
+   estas variáveis, nunca cores fixas.
+
+   Dois temas, escolhidos em <html data-tema="...">:
+     claro  = papel e tinta (padrão)
+     escuro = azul-noite
+
+   As seções com a classe "secao--escura" usam as cores do bloco
+   "Tom invertido" de cada tema.
+
+   As variáveis terminadas em -rgb guardam só os três números da cor,
+   para uso em rgba(var(--cor-fundo-rgb), 0.8). Mudou a cor, mude o -rgb.
+   ========================================================== */
+
+/* ---------- Valores comuns aos dois temas ---------- */
+:root {
+  /* Fontes */
+  --fonte-titulo: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --fonte-base: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Tamanhos de texto: clamp(mínimo no celular, valor fluido, máximo na tela grande) */
+  --texto-pequeno: 0.8125rem;
+  --texto-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --texto-grande: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
+  --titulo-3: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --titulo-2: clamp(2.25rem, 1.6rem + 3vw, 4.25rem);
+  --titulo-1: clamp(2.875rem, 1.6rem + 5.6vw, 6.5rem);
+  /* Nome do rodapé: calculado para "Helena Varela" ocupar a largura toda.
+     Nome mais longo ou mais curto? Ajuste o 21.8vw e o 20rem juntos. */
+  --titulo-gigante: min(21.8vw, 20rem);
+
+  /* Espaçamentos */
+  --espaco-1: 0.5rem;
+  --espaco-2: 1rem;
+  --espaco-3: 1.5rem;
+  --espaco-4: 2.5rem;
+  --espaco-5: 4rem;
+  --espaco-secao: clamp(5rem, 3rem + 8vw, 10rem);
+
+  /* Layout */
+  --largura-maxima: 1320px;
+  --margem-lateral: clamp(1.25rem, 0.6rem + 3vw, 3.5rem);
+  --altura-topo: 4.5rem;
+  --raio: 2px;
+
+  /* Texto por cima de foto escurecida (igual nos dois temas) */
+  --cor-sobre-imagem: #FFFFFF;
+
+  /* Movimento */
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+  --duracao: 0.9s;
+}
+
+/* ---------- Tema claro: papel e tinta (padrão) ---------- */
+[data-tema="claro"] {
+  --cor-fundo: #F4F1EA;
+  --cor-fundo-rgb: 244, 241, 234;
+  --cor-superficie: #ECE7DC;
+  --cor-texto: #1C1B19;
+  --cor-texto-rgb: 28, 27, 25;
+  --cor-texto-suave: #6E6A62;
+  --cor-linha: #D9D3C7;
+  --cor-destaque: #6B2E2A;
+  --cor-destaque-texto: #F4F1EA;
+
+  /* Tom invertido: seções escuras (vídeo e contato) */
+  --inv-fundo: #15181B;
+  --inv-superficie: #1F2327;
+  --inv-texto: #ECE7DC;
+  --inv-texto-suave: #9C978D;
+  --inv-linha: #33383D;
+  --inv-destaque: #C9A97A;
+  --inv-destaque-texto: #15181B;
+}
+
+/* ---------- Tema escuro: azul-noite ---------- */
+[data-tema="escuro"] {
+  --cor-fundo: #0F1A24;
+  --cor-fundo-rgb: 15, 26, 36;
+  --cor-superficie: #18242F;
+  --cor-texto: #E9E6DF;
+  --cor-texto-rgb: 233, 230, 223;
+  --cor-texto-suave: #98A3AC;
+  --cor-linha: #283642;
+  --cor-destaque: #B8A07A;
+  --cor-destaque-texto: #0F1A24;
+
+  /* Tom invertido: seções claras dentro do tema escuro */
+  --inv-fundo: #E9E6DF;
+  --inv-superficie: #DDD8CD;
+  --inv-texto: #0F1A24;
+  --inv-texto-suave: #55606A;
+  --inv-linha: #C9C3B6;
+  --inv-destaque: #7A3A2E;
+  --inv-destaque-texto: #E9E6DF;
+}
+
+/* Troca as cores principais pelas do tom invertido dentro da seção */
+.secao--escura {
+  --cor-fundo: var(--inv-fundo);
+  --cor-superficie: var(--inv-superficie);
+  --cor-texto: var(--inv-texto);
+  --cor-texto-suave: var(--inv-texto-suave);
+  --cor-linha: var(--inv-linha);
+  --cor-destaque: var(--inv-destaque);
+  --cor-destaque-texto: var(--inv-destaque-texto);
+}
